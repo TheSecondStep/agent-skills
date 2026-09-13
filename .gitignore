@@ -1,0 +1,28 @@
+# 本地缓存与构建输出
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.firecrawl/
+diagnostics/
+
+# 真实部署资料必须另存仓库外；以下规则仅为额外防误提交措施
+.env
+.env.*
+!.env.example
+private/
+secrets/
+profile.json
+panel-password.txt
+panel-admin.json
+client-outbounds.json
+progress.md
+result.json
+failure.json
+*.pem
+*.key
+*.db
+*.db-wal
+*.db-shm
+id_rsa*
+id_ed25519*
