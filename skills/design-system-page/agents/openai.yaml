@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计系统展示页"
+  short_description: "根据项目 DESIGN.md 生成可交互的设计规范、组件状态和业务场景总览"
+  default_prompt: "使用 $design-system-page，根据当前项目的 DESIGN.md 生成并验证可交互的设计系统展示页。"

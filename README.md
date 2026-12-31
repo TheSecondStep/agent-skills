@@ -6,7 +6,7 @@
 
 | Skill | 用途 | 说明 |
 |---|---|---|
-| [vps-proxy-beginner](skills/vps-proxy-beginner/README.md) | 零基础个人 VPS 代理部署、已有节点接入新设备、验收与维护 | [入口](skills/vps-proxy-beginner/SKILL.md) · [验证记录](skills/vps-proxy-beginner/VALIDATION.md) |
+| [design-system-page](skills/design-system-page/SKILL.md) | 根据项目设计规范、样式和组件生成交互式设计系统展示页 | [页面与验收](skills/design-system-page/references/page.md) · [离线生成工具](skills/design-system-page/references/generator.md) |
 
 ## 安装单个 Skill
 
@@ -19,18 +19,27 @@
 
 `~` 是运行 Agent 的用户主目录。不要将整个仓库复制成一个 skill；所选目录下应直接有 `SKILL.md`。同名 skill 已存在时先比较和备份。
 
-以 VPS skill 为例，Codex 使用 `$vps-proxy-beginner`，Claude Code 使用 `/vps-proxy-beginner`。具体前提、执行范围、授权边界和未实测限制见各自 README。
+## 使用示例
+
+在目标项目中调用 `$design-system-page`（Codex）或 `/design-system-page`（Claude Code），也可以指定模块。
+
+```text
+$design-system-page 为当前项目生成交互式设计系统展示页，展示设计变量、组件状态和典型业务场景。
+```
+
+优先读取模块适用的 `DESIGN.md`。没有适用文档时，从主题配置、样式与组件中提取，并标明来源。默认输出 `design-system/index.html`。
+
+离线脚本需要 Python 3.10+。读取 YAML 需要 PyYAML，提取 CSS 和检查页面需要 Python Playwright 及可用的浏览器。使用脚本时将生成指南中的 `S` 设为实际安装目录。
 
 ## 目录约定
 
 ```text
 skills/
-  vps-proxy-beginner/
+  design-system-page/
     SKILL.md
-    README.md
-    VALIDATION.md
+    agents/
+    assets/
     references/
-    examples/
     scripts/
 ```
 
@@ -38,6 +47,4 @@ skills/
 
 ## 配置与隐私
 
-仓库只保存说明、脚本和无真实凭据的示例。真实配置放在仓库和已安装 skill 之外的私有目录；不提交密码、私钥、节点链接、二维码、数据库、订阅令牌或真实部署日志。
-
-自动脚本的存在不等于已经通过实机部署验证。按各 skill 的计划、权限和验收要求运行，不直接执行未经检查的命令。
+仓库只保存可复用的说明、模板、脚本和示例。请将项目私有配置、真实凭据、生成页面和验证截图保存在仓库外。
